@@ -1,0 +1,22 @@
+title = "Поиск секретов"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Секретный ключ Supabase: в репозитории ему не место никогда"
+regex = '''sb_secret_[A-Za-z0-9_-]{16,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "supabase-access-token"
+description = "Личный токен Supabase"
+regex = '''sbp_[a-f0-9]{40}'''
+keywords = ["sbp_"]
+
+[[rules]]
+id = "legacy-jwt-key"
+description = "Старый ключ Supabase (anon или service_role) или другой JWT"
+regex = '''eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{20,}'''
+keywords = ["eyj"]

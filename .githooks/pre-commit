@@ -1,0 +1,9 @@
+#!/bin/sh
+# Не даёт закоммитить секрет. Включается один раз: sh scripts/setup-hooks.sh
+tool=.tools/gitleaks
+[ -x "$tool" ] || tool=.tools/gitleaks.exe
+if [ ! -x "$tool" ]; then
+  echo "Нет gitleaks. Запусти: sh scripts/setup-hooks.sh" >&2
+  exit 1
+fi
+exec "$tool" git --pre-commit --staged --redact --no-banner --config .gitleaks.toml .

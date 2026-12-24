@@ -1,0 +1,18 @@
+# Настройки локального Supabase для тестов. Рабочий проект настраивается так же, шаги в docs/INSTRUCTION.md.
+project_id = "app"
+
+[api]
+schemas = ["public"]
+max_rows = 200
+
+[auth]
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+[storage]
+file_size_limit = "50MB"

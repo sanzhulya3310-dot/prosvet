@@ -1,0 +1,9 @@
+// Единственное место, где записано название приложения.
+// Чтобы переименовать, поменяй APP_DISPLAY_NAME (под иконкой и внутри) и APP_FILE_NAME (имя файла .ipa).
+APP_DISPLAY_NAME = Просвет
+APP_FILE_NAME = Prosvet
+APP_BUNDLE_ID = app.prosvet.ios
+
+MARKETING_VERSION = 0.1.0
+// Номер сборки подставляет GitHub Actions.
+CURRENT_PROJECT_VERSION = 1

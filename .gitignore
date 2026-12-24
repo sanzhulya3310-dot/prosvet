@@ -1,0 +1,20 @@
+# Проект Xcode создаёт XcodeGen
+*.xcodeproj
+build/
+DerivedData/
+*.xcresult
+*.ipa
+.tools/
+
+# Секретам здесь не место. Ещё их ищет gitleaks перед каждым коммитом и на GitHub.
+.env
+.env.*
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+supabase/.temp/
+supabase/.branches/
+
+.DS_Store
+node_modules/
