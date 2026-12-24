@@ -1,6 +1,13 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-grant execute on all functions in schema extensions to public;
+-- Проверки pgTAP вызываются и от имени обычного человека. Права даём только им и только до конца теста.
+do $$
+declare f regprocedure;
+begin
+  for f in select d.objid::regprocedure from pg_depend d join pg_extension e on e.oid = d.refobjid
+           where e.extname = 'pgtap' and d.deptype = 'e' and d.classid = 'pg_proc'::regclass
+  loop execute format('grant execute on routine %s to public', f); end loop;
+end $$;
 set local search_path = public, extensions;
 
 -- ---- помощники: живут только внутри этого теста
